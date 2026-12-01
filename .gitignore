@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets et environnement
+.env
+.env.*
+!.env.example
+
+# Dépendances et builds
+node_modules/
+__pycache__/
+.venv/
+venv/
+dist/
+build/
+target/
+*.pyc
+
+# Logs et caches
+*.log
+.cache/
