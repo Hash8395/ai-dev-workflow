@@ -23,6 +23,12 @@ Quand un skill s'applique, charge-le avec l'outil `skill` (pas en lisant son fic
 
 Les instructions de l'utilisateur priment sur les skills, qui priment sur le comportement par défaut.
 
+## Langue
+
+La langue de travail est déclarée dans `PROJECT.md` (`Français` ou `English`). Réponds, écris les livrables (spec, plan, README, ADRs) et les messages de commit dans cette langue. Les skills restent en français : ce sont des instructions internes.
+
+Défaut : français si `PROJECT.md` ne dit rien. Un changement de langue se décide explicitement, pas au fil de l'eau.
+
 ## Niveaux de workflow
 
 | Niveau | Déclencheur | Démarche minimale |

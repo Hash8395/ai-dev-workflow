@@ -24,6 +24,7 @@ Tu produis du contexte et une structure minimale. Tu ne produis pas de fonctionn
 
 Pose les questions par blocs, pas en rafale. Utilise `references/questions.md` comme base.
 
+- Commence par la langue de travail : **Français ou English ?** Une question binaire, pas une liste. Si le brief est déjà rédigé dans une langue, propose-la comme défaut.
 - Ne demande jamais ce que le dépôt, la demande ou le brief fourni répondent déjà.
 - Groupe les questions liées en une seule salve.
 - Maximum 6 à 8 questions au total pour une V1. Au-delà, tu dilues l'attention.
@@ -49,11 +50,13 @@ Attends la validation. Si l'utilisateur ne répond pas sur un détail non bloqua
 
 Une fois la structure validée :
 
-1. **`PROJECT.md`** à partir de `references/PROJECT.template.md`. C'est le contexte durable : problème, utilisateurs, périmètre, contraintes, définition de fini, décisions.
+1. **`PROJECT.md`** à partir de `references/PROJECT.template.md`. C'est le contexte durable : langue, problème, utilisateurs, périmètre, contraintes, définition de fini, décisions. Renseigne la section `## Langue` avec le choix de l'utilisateur.
 2. **`AGENTS.md`** : remplis uniquement la section « Contexte projet » avec un résumé de 5 à 10 lignes. Ne duplique pas `PROJECT.md`.
 3. **`README.md`** : remplace le README du template par un README de projet (nom, but, démarrage, structure). Si l'utilisateur veut garder une trace du template, mentionne-le en une ligne.
 4. **`docs/plan.md`** : seulement si le projet a déjà un travail planifié. Sinon, ne le crée pas.
 5. **`docs/`** : crée un document uniquement si une décision structurante le justifie (architecture, sécurité, ADR). Pas d'arborescence documentaire vide.
+
+Si la langue est `English`, rédige les livrables des étapes 1 à 5 en anglais et traduis les titres du template. Le reste de `AGENTS.md` et les skills restent en français : ce sont des instructions internes.
 
 Ne crée pas de `src/`, de `package.json`, de `pyproject.toml` ou de configuration de build à cette étape. C'est le travail de la première tâche de développement.
 
@@ -81,4 +84,5 @@ Termine par :
 - Poser un questionnaire de 30 lignes : l'utilisateur décroche et les réponses sont creuses.
 - Générer une arborescence complète « au cas où » : c'est de la dette silencieuse.
 - Recopier le brief mot pour mot dans trois fichiers : une information, un endroit.
+- Traduire les skills ou le reste de `AGENTS.md` : la langue choisie couvre les livrables et les réponses, pas les instructions internes.
 - Coder la première fonctionnalité « pendant qu'on y est » : non. L'init s'arrête au contexte.

@@ -88,19 +88,31 @@ The `project-init` skill then follows this sequence:
 
 1. **Inspect** the repository: files, Git state, existing README, manifests, CI.
 2. **Detect state**: empty repository, partially started, or existing code without context.
-3. **Ask 6 to 8 grouped questions** about the problem, users, MVP scope, out-of-scope, constraints, and definition of done. It skips anything the repository or your brief already answers.
-4. **Suggest a profile** (web/API, automation, security, CLI) as a hint, not a constraint.
-5. **Propose a minimal structure** and wait for approval on structural choices.
-6. **Generate** the context files.
+3. **Ask the working language first**: `Français` or `English`, a binary choice. It is stored in `PROJECT.md` and drives the agent's replies and every generated deliverable.
+4. **Ask 6 to 8 grouped questions** about the problem, users, MVP scope, out-of-scope, constraints, and definition of done. It skips anything the repository or your brief already answers.
+5. **Suggest a profile** (web/API, automation, security, CLI) as a hint, not a constraint.
+6. **Propose a minimal structure** and wait for approval on structural choices.
+7. **Generate** the context files.
 
 It does **not** write application code, create `src/`, or add a build configuration. That is the job of the first development task.
+
+### Language
+
+The template ships with English public documentation and French operating instructions. At init you pick the project language:
+
+| Choice | Replies, `PROJECT.md`, README, spec, plan, docs, commits | Skill bodies and the rest of `AGENTS.md` |
+| --- | --- | --- |
+| `Français` | French | French |
+| `English` | English (template headings translated) | French |
+
+The split is deliberate: skills are instructions the model reads, not deliverables you maintain in the project language. If `PROJECT.md` says nothing, French is the default. Changing the language later is an explicit decision, not a drift.
 
 ### What gets generated
 
 | File | Purpose |
 | --- | --- |
-| `PROJECT.md` | Durable context: problem, users, scope, constraints, definition of done, decisions, assumptions |
-| `AGENTS.md` | A short project-context block is added; the rest stays generic |
+| `PROJECT.md` | Durable context: working language, problem, users, scope, constraints, definition of done, decisions, assumptions |
+| `AGENTS.md` | A short project-context block is added; the rest stays generic (in French, the operating language) |
 | `README.md` | Replaced with a project README (name, purpose, getting started, structure) |
 | `docs/plan.md` | Only if the project already has planned work |
 | `docs/spec.md` | Only when a feature is specified |
@@ -115,7 +127,7 @@ The agent proposes a default, records it as an assumption in `PROJECT.md`, and m
 
 | File | Changes often? | Owns |
 | --- | --- | --- |
-| `PROJECT.md` | No | Why the project exists, for whom, its constraints and decisions |
+| `PROJECT.md` | No | Working language, why the project exists, for whom, its constraints and decisions |
 | `AGENTS.md` | Rarely | Permanent rules for agents; pointers to skills |
 | `docs/spec.md` | Per feature | The what: requirements and acceptance criteria |
 | `docs/plan.md` | Yes | The how and in what order: tasks, status, journal |
@@ -350,7 +362,9 @@ The template splits its languages on purpose:
 - **Public documentation** (`README.md`, `docs/`) is in English so the template travels.
 - **Operating instructions** (`AGENTS.md`, `CONTRIBUTING.md`, `skills/`, `.opencode/`) are in French, the author's working language.
 
-To work in another language, translate `AGENTS.md`, the skill bodies, and the templates. Skill IDs stay lowercase kebab-case; they are derived from folder names. If you translate the operating instructions, update decision 8 in [`design-decisions.md`](design-decisions.md) so the split stays documented.
+Each project then chooses its own working language at init (`Français` or `English`), stored in the `## Langue` section of `PROJECT.md`. That choice governs replies, generated deliverables, and commit messages. To change it later, edit `PROJECT.md` and translate the existing deliverables; do not leave a project half-translated.
+
+To localize the operating instructions themselves, translate `AGENTS.md`, the skill bodies, and the templates. Skill IDs stay lowercase kebab-case; they are derived from folder names. If you translate them, update decision 8 in [`design-decisions.md`](design-decisions.md) so the split stays documented.
 
 ## Troubleshooting
 

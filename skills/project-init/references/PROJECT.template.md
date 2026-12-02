@@ -2,6 +2,12 @@
 
 > [Une phrase : ce que fait le projet, pour qui, pourquoi il existe.]
 
+## Langue
+
+- Français | English
+
+> Langue des réponses, des livrables (spec, plan, README, docs) et des commits. Les skills restent en français.
+
 ## Problème
 
 [Le problème réel, en termes d'utilisateur. Ce qui se passe aujourd'hui sans le projet.]

@@ -30,7 +30,7 @@ The goal is not to slow the agent down. It is to give it enough context and meth
 1. Create a repository from this template (`Use this template`) or clone it.
 2. Open the repository in OpenCode.
 3. Run `/init`, or simply ask "initialize this project".
-4. Answer the discovery questions.
+4. Pick the working language (French or English), then answer the discovery questions.
 5. The agent generates `PROJECT.md`, adapts `AGENTS.md`, and proposes a structure suited to the project.
 
 Initialization writes no application code. It produces the context that makes the following sessions focused.
@@ -125,7 +125,7 @@ A document is created only when it prevents a real loss of information. There is
 
 Full documentation: [`docs/guide.md`](docs/guide.md).
 
-**Language.** Public documentation is in English so the template can travel. Agent instructions and skills (`AGENTS.md`, `skills/`, `.opencode/`) are written in French, the author's working language. The guide explains [how to translate them](docs/guide.md#change-the-language).
+**Language.** Public documentation is in English so the template can travel. Agent instructions and skills (`AGENTS.md`, `skills/`, `.opencode/`) are written in French, the author's working language. Each project then chooses its own working language at init, stored in `PROJECT.md`. The guide explains [how the split works](docs/guide.md#language) and [how to change it](docs/guide.md#change-the-language).
 
 ## Inspiration
 

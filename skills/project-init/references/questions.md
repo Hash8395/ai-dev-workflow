@@ -2,6 +2,14 @@
 
 Base de travail, pas un questionnaire à réciter. Garde uniquement ce dont la réponse change ce que tu vas écrire. Maximum 6 à 8 questions au total.
 
+## Bloc 0 — Langue
+
+À poser en premier, en une question binaire :
+
+- **Français ou English ?**
+
+C'est la langue des réponses et des livrables (PROJECT.md, README, spec, plan, docs, commits). Elle ne traduit ni les skills ni le reste de `AGENTS.md`. Si le brief est déjà rédigé dans une langue, propose-la par défaut et note l'hypothèse.
+
 ## Bloc 1 — Problème et utilisateurs
 
 Objectif : comprendre le « pourquoi » avant le « quoi ».

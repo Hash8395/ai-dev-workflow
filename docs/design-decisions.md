@@ -53,7 +53,9 @@ Public documentation — `README.md` and `docs/` — is written in English, so t
 
 Agent instructions and skills (`AGENTS.md`, `CONTRIBUTING.md`, `skills/`, `.opencode/`) are written in French, the author's working language. They are the part a user reads and edits daily, and they stay easier to maintain in that language.
 
-Consequence: the skill table and the workflow descriptions are translated, but the skill bodies are not. The guide explains how to translate them if a project needs another language. The split is deliberate, not an oversight: the public face is English, the operating instructions follow the team.
+Consequence: the skill table and the workflow descriptions are translated, but the skill bodies are not. The split is deliberate, not an oversight: the public face is English, the operating instructions follow the team.
+
+Each derived project then chooses its own working language at init. `project-init` asks a binary question — `Français` or `English` — and stores the answer in the `## Langue` section of `PROJECT.md`. That choice governs replies, generated deliverables (README, spec, plan, docs), and commit messages. It does **not** translate the skills or the rest of `AGENTS.md`: those are model-facing instructions, not project deliverables. If `PROJECT.md` says nothing, French is the default.
 
 ## Context economy
 

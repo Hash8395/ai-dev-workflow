@@ -8,7 +8,7 @@ Ce dépôt est un template de départ. Il doit rester petit, portable et prévis
 - **Pas de spécificité d'outil dans le corps des skills** : les skills parlent en actions (« lire un fichier », « lancer les tests »). Les détails propres à OpenCode restent dans `opencode.json` ou `.opencode/`.
 - **Un skill = un dossier autonome** sous `skills/<id>/`, avec un `SKILL.md` et ses fichiers de support.
 - **Le `description` déclenche** : il décrit la situation d'usage, pas le contenu du skill, et reste sous 20 mots (il est envoyé à chaque étape du modèle).
-- **Langue** : les instructions et les skills (`AGENTS.md`, `CONTRIBUTING.md`, `skills/`, `.opencode/`) sont en français ; la documentation publique (`README.md`, `docs/`) est en anglais. Voir la décision 8 dans `docs/design-decisions.md`. Le code et les identifiants restent en anglais.
+- **Langue** : les instructions et les skills (`AGENTS.md`, `CONTRIBUTING.md`, `skills/`, `.opencode/`) sont en français ; la documentation publique (`README.md`, `docs/`) est en anglais. Chaque projet dérivé choisit sa langue de travail à l'init (français ou anglais), stockée dans `PROJECT.md`. Voir la décision 8 dans `docs/design-decisions.md`. Le code et les identifiants restent en anglais.
 - **`AGENTS.md` reste court.** Une règle qui prend plus de trois lignes va dans un skill.
 
 ## Ajouter ou modifier un skill
