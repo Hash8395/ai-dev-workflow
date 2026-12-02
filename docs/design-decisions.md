@@ -39,6 +39,24 @@ Deux dépôts indépendants. What Did My AI Build?! est un skill compagnon, jama
 
 Conséquence : pas d'arborescence documentaire complète par défaut. Un document vide est une dette déguisée.
 
+## 7. Spec-Driven Development (ajout du 2026-12-02)
+
+Pour les niveaux 2 et 3, une spec courte précède le plan. Elle porte le **quoi** et des critères d'acceptation vérifiables ; le design porte le comment, le plan l'ordre.
+
+Conséquence : les tâches du plan référencent les `AC` qu'elles couvrent, et `verification-before-completion` contrôle la couverture. Une exigence sans tâche est une exigence orpheline.
+
+Ce n'est pas du formalisme : une spec claire réduit les allers-retours, qui sont la principale source de tokens gaspillés. Une spec n'est jamais écrite pour une retouche de niveau 1.
+
+## Économie de contexte
+
+- Les descriptions de skills sont envoyées à **chaque** étape du modèle : elles restent courtes et orientées déclencheur.
+- Les corps et les références ne coûtent que lorsqu'ils sont chargés ; le détail vit donc dans `references/`.
+- `project-init` est masqué de la liste permanente (`metadata.opencode/autoinvoke: false`) : `/init` et la règle `AGENTS.md` le déclenchent explicitement. Il reste chargeable par son identifiant.
+- `docs/plan.md` est la mémoire externe : il permet de reprendre une tâche longue dans une session fraîche plutôt que de traîner un contexte saturé.
+- Les sorties de commandes sont bornées et résumées ; les fichiers sont lus par extraits ciblés.
+
+Mesure de référence (2026-12-02, tâche `slugify` niveau 2) : 14 étapes, 19 526 tokens d'entrée, 3 099 de sortie, 17 appels d'outils. Voir la note projet du Second Brain pour la comparaison après changements.
+
 ## Inspiration : ce qui est repris de Superpowers
 
 [Superpowers](https://github.com/obra/superpowers) est un framework de skills pour agents de codage. La structure s'en inspire directement.

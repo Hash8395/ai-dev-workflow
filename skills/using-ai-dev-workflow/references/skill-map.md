@@ -7,7 +7,8 @@ Référence rapide : quelle situation déclenche quel skill, et à quel niveau d
 | Dépôt vierge, `PROJECT.md` absent | `project-init` | 3 | `PROJECT.md`, `AGENTS.md` complété, structure proposée |
 | Première session après init | `using-ai-dev-workflow` | — | contexte lu, tâche annoncée |
 | Besoin flou, plusieurs approches possibles | `brainstorming` | 2-3 | design court validé dans `PROJECT.md` ou `docs/` |
-| Design validé, travail non trivial | `writing-plans` | 2-3 | `docs/plan.md` avec tâches vérifiables |
+| Comportement à formaliser avant de planifier | `writing-specs` | 2-3 | `docs/spec.md` avec `RF`, `AC` vérifiables |
+| Spec validée, travail non trivial | `writing-plans` | 2-3 | `docs/plan.md` avec tâches référencées aux `AC` |
 | Plan prêt à exécuter | `executing-plans` | 2-3 | tâches cochées, plan à jour |
 | Comportement testable à écrire ou modifier | `test-driven-development` | 2-3 | test rouge, puis vert |
 | Échec, résultat inattendu, régression | `systematic-debugging` | 1-3 | cause racine identifiée et corrigée |
@@ -19,9 +20,9 @@ Référence rapide : quelle situation déclenche quel skill, et à quel niveau d
 **Nouvelle fonctionnalité**
 
 ```text
-brainstorming → writing-plans → executing-plans
-                              → test-driven-development (pendant l'exécution)
-                              → verification-before-completion (à la fin)
+brainstorming → writing-specs → writing-plans → executing-plans
+                                             → test-driven-development (pendant)
+                                             → verification-before-completion (à la fin)
 ```
 
 **Bug**
@@ -35,7 +36,7 @@ systematic-debugging → test-driven-development (test de non-régression)
 
 ```text
 project-init → brainstorming (si le brief est incomplet)
-             → writing-plans → executing-plans
+             → writing-specs → writing-plans → executing-plans
 ```
 
 ## Ce que cette carte n'est pas

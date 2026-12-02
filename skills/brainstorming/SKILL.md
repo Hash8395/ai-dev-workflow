@@ -1,6 +1,6 @@
 ---
 name: Brainstorming
-description: À charger avant toute création ou modification de comportement non trivial (fonctionnalité, composant, refonte, outil). Clarifie le besoin et le design avant d'écrire du code.
+description: À charger avant de construire une fonctionnalité non triviale. Clarifie le besoin et le design avant le code.
 ---
 
 # Clarifier avant de construire
@@ -50,7 +50,7 @@ Tu n'as pas besoin de citer ce skill. Tu n'as pas besoin d'annoncer la méthode.
 1. Écris le design (court ou complet selon la taille).
 2. Fais-le valider explicitement. « Ça te va ? » suffit pour un petit.
 3. Enregistre les décisions structurantes.
-4. Charge `writing-plans` si le travail dépasse une tâche simple.
+4. Charge `writing-specs` pour formaliser le quoi et les critères d'acceptation, puis `writing-plans` si le travail dépasse une tâche simple.
 
 ## Ce que tu ne fais pas
 

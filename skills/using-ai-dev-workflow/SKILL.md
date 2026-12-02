@@ -1,6 +1,6 @@
 ---
 name: Using AI Dev Workflow
-description: À charger au début de toute session dans un projet issu de ce template, ou dès qu'il faut décider quel skill appliquer. Contient la table de routage et le rituel de session.
+description: À charger au début d'une session ou pour choisir le bon skill. Contient le routage et le rituel de session.
 ---
 
 # Utiliser AI Dev Workflow
@@ -38,7 +38,8 @@ Ne jamais coder avant cette annonce.
 | Situation | Skill à charger |
 | --- | --- |
 | Dépôt vierge, première session | `project-init` |
-| Nouvelle fonctionnalité, comportement à définir | `brainstorming` puis `writing-plans` |
+| Nouvelle fonctionnalité, comportement à définir | `brainstorming` puis `writing-specs` |
+| Comportement validé, à formaliser | `writing-specs` puis `writing-plans` |
 | Plan existant à exécuter | `executing-plans` |
 | Écriture de code avec comportement testable | `test-driven-development` |
 | Bug, résultat inattendu, régression | `systematic-debugging` |
@@ -56,6 +57,10 @@ Ces pensées signifient qu'il faut s'arrêter et vérifier le routage :
 | « Ce skill est excessif ici » | Si un skill existe pour ce cas, applique-le ou justifie l'écart. |
 | « Je connais déjà ce skill » | Les skills évoluent. Relis la version courante. |
 | « Je le fais d'abord, je vérifie après » | La vérification fait partie du travail, pas de l'après. |
+
+## Économie de contexte
+
+Garde le contexte utile : lectures ciblées, sorties bornées, reprise depuis `docs/plan.md`. Détail et pièges : `references/context-economy.md`.
 
 ## Precedence
 

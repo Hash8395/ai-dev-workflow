@@ -1,6 +1,6 @@
 ---
 name: Security Baseline
-description: À charger pour toute tâche touchant à des secrets, des entrées externes, des dépendances, des permissions, du réseau, ou des données personnelles. Applique une sécurité proportionnée au risque.
+description: À charger pour toute tâche touchant secrets, entrées externes, dépendances, permissions ou réseau. Sécurité proportionnée au risque.
 ---
 
 # Socle de sécurité

@@ -1,6 +1,6 @@
 ---
 name: Verification Before Completion
-description: À charger avant d'annoncer qu'un travail est terminé, avant un commit final, une livraison ou une réponse « c'est fini ». Exige une preuve exécutée pour chaque affirmation.
+description: À charger avant d'annoncer qu'un travail est terminé. Exige une preuve exécutée pour chaque affirmation.
 ---
 
 # Vérifier avant de conclure
@@ -26,6 +26,7 @@ Si tu ne peux pas prouver, ne l'affirme pas. Dis : « non vérifié, voici pourq
 ### 1. Exigences
 
 - [ ] Chaque point demandé est couvert, ou explicitement reporté.
+- [ ] Si une spec existe : chaque `AC` est vérifié, ou son absence est justifiée.
 - [ ] Le comportement correspond à ce qui a été validé, pas à ce que tu as supposé.
 
 ### 2. Exécution

@@ -1,6 +1,6 @@
 ---
 name: Test Driven Development
-description: À charger avant d'écrire ou de modifier du code dont le comportement peut être vérifié par un test. Impose le cycle rouge-vert-refactor.
+description: À charger avant d'écrire du code au comportement testable. Impose le cycle rouge-vert-refactor.
 ---
 
 # Développement guidé par les tests

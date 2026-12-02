@@ -1,6 +1,6 @@
 ---
 name: Systematic Debugging
-description: À charger dès qu'un comportement est inattendu : erreur, test qui échoue, régression, résultat incohérent. Remplace l'essai-erreur par une recherche de cause racine en quatre phases.
+description: À charger dès qu'un comportement est inattendu. Recherche la cause racine en quatre phases, sans essai-erreur.
 ---
 
 # Déboguer méthodiquement

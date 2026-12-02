@@ -1,6 +1,8 @@
 ---
 name: Project Init
-description: À charger quand un dépôt créé depuis ce template contient encore peu ou pas de code, ou quand PROJECT.md est absent. Mène la découverte, propose une structure et génère le contexte durable du projet.
+description: À charger quand PROJECT.md manque ou que le dépôt est presque vide. Mène la découverte et génère le contexte durable.
+metadata:
+  opencode/autoinvoke: false
 ---
 
 # Initialiser un projet

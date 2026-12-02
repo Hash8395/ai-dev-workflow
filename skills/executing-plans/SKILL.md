@@ -1,6 +1,6 @@
 ---
 name: Executing Plans
-description: À charger quand un plan validé doit être exécuté. Avance tâche par tâche dans la session courante, sans sous-agents ni worktree.
+description: À charger pour exécuter un plan validé, tâche par tâche, dans la session courante. Sans sous-agents ni worktree.
 ---
 
 # Exécuter un plan

@@ -1,6 +1,6 @@
 ---
 name: Writing Plans
-description: À charger quand un design ou un besoin est validé et que le travail demande plusieurs étapes. Produit un plan de tâches courtes, chacune avec ses fichiers et sa vérification.
+description: À charger quand un besoin validé demande plusieurs étapes. Produit un plan de tâches courtes avec vérification.
 ---
 
 # Écrire un plan
@@ -12,8 +12,8 @@ Un bon plan est fait de tâches qu'on peut vérifier une par une. Pas d'étapes 
 ## Quand planifier
 
 - **Niveau 1** : pas de plan. Le changement est compris, on le fait.
-- **Niveau 2** : plan court, dans `docs/plan.md`, 3 à 8 tâches.
-- **Niveau 3** : plan complet, dans `docs/plan.md`, avec design associé et validation avant exécution.
+- **Niveau 2** : spec courte puis plan court, dans `docs/plan.md`, 3 à 8 tâches.
+- **Niveau 3** : spec validée puis plan complet, avec design associé et validation avant exécution.
 
 Si tu hésites entre deux niveaux, choisis le plus léger et dis-le.
 
@@ -23,10 +23,14 @@ Chaque tâche contient :
 
 1. **Un identifiant** : `T1`, `T2`, etc.
 2. **Un objectif** en une phrase, à l'infinitif.
-3. **Les fichiers** exacts à créer ou modifier.
-4. **L'action** concrète, pas une intention.
-5. **La vérification** : commande, test ou observation qui prouve que la tâche est faite.
-6. **Les dépendances** éventuelles (`après T2`).
+3. **Les critères couverts** : `Couvre : AC-1, AC-3` (voir la spec).
+4. **Les fichiers** exacts à créer ou modifier.
+5. **Les interfaces** : ce que la tâche consomme et produit, avec la signature exacte.
+6. **L'action** concrète, pas une intention.
+7. **La vérification** : commande, test ou observation qui prouve que la tâche est faite.
+8. **Les dépendances** éventuelles (`après T2`).
+
+Le plan commence par une section `## Contraintes globales` : versions minimales, conventions de nommage, plateformes. Ces contraintes s'appliquent à toutes les tâches et évitent de les redécouvrir à chaque étape.
 
 Une tâche doit tenir entre 2 et 15 minutes. Plus longue, découpe-la. Plus courte, regroupe-la.
 

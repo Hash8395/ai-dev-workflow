@@ -50,6 +50,7 @@ L'initialisation ne code rien. Elle produit le contexte qui rend les sessions su
 │   ├── using-ai-dev-workflow/ # bootstrap : route vers le bon skill
 │   ├── project-init/          # découverte et adaptation du projet
 │   ├── brainstorming/         # clarifier le besoin avant de construire
+│   ├── writing-specs/         # contrat du quoi et critères d'acceptation
 │   ├── writing-plans/         # découper en tâches vérifiables
 │   ├── executing-plans/       # exécuter le plan, sans sous-agents
 │   ├── test-driven-development/
@@ -69,8 +70,8 @@ Le niveau de méthode suit la taille et le risque de la tâche. Il est annoncé 
 | Niveau | Déclencheur | Démarche |
 | --- | --- | --- |
 | 1 — Retouche | un fichier, comportement connu | inspecter, modifier, vérifier de façon ciblée |
-| 2 — Fonctionnalité | plusieurs fichiers ou comportement nouveau | lire l'existant, clarifier, plan court, implémenter, vérifier |
-| 3 — Structurant | nouveau projet, architecture, sécurité, dépendance lourde | cadrer, plan validé, décisions tracées |
+| 2 — Fonctionnalité | plusieurs fichiers ou comportement nouveau | lire l'existant, clarifier, spec courte, plan, implémenter, vérifier |
+| 3 — Structurant | nouveau projet, architecture, sécurité, dépendance lourde | cadrer, spec et plan validés, décisions tracées |
 
 ## Modèle de session
 
@@ -80,6 +81,18 @@ Le niveau de méthode suit la taille et le risque de la tâche. Il est annoncé 
 
 **Fin** — un rapport court : fichiers touchés, commandes et tests exécutés avec leur résultat, risques restants, mise à jour de `docs/plan.md`.
 
+## Spec-Driven Development
+
+Pour toute fonctionnalité de niveau 2 ou 3, le « quoi » est formalisé avant le « comment » et l'ordre des tâches :
+
+```text
+brainstorming → writing-specs → writing-plans → executing-plans
+```
+
+La spec (`docs/spec.md`) contient des exigences numérotées et des critères d'acceptation vérifiables (`AC-1`, `AC-2`). Chaque tâche du plan indique les `AC` qu'elle couvre, et la vérification finale contrôle la couverture. Une exigence qui ne se retrouve ni dans le plan ni dans les tests est une spec morte.
+
+Un petit changement ne demande pas de spec. Le seuil est explicite : niveau 2 minimum.
+
 ## Skills
 
 | Skill | Rôle |
@@ -87,6 +100,7 @@ Le niveau de méthode suit la taille et le risque de la tâche. Il est annoncé 
 | `using-ai-dev-workflow` | savoir quel skill charger et quand |
 | `project-init` | transformer un dépôt vierge en projet cadré |
 | `brainstorming` | clarifier le besoin et le design |
+| `writing-specs` | formaliser le quoi et les critères d'acceptation |
 | `writing-plans` | produire un plan de tâches vérifiables |
 | `executing-plans` | exécuter le plan dans la session courante |
 | `test-driven-development` | écrire le test avant le code |
