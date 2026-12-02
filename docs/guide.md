@@ -53,8 +53,17 @@ No dependency is required to use the template. OpenCode discovers `skills/` thro
 
 2. Remove the template's Git history if you cloned rather than used the template button:
 
+   **macOS / Linux**
+
    ```bash
    rm -rf .git
+   git init
+   ```
+
+   **Windows (PowerShell)**
+
+   ```powershell
+   Remove-Item -Recurse -Force .git
    git init
    ```
 

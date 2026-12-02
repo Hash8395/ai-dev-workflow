@@ -27,13 +27,40 @@ The goal is not to slow the agent down. It is to give it enough context and meth
 
 ## Quick start
 
-1. Create a repository from this template (`Use this template`) or clone it.
-2. Open the repository in OpenCode.
-3. Run `/init`, or simply ask "initialize this project".
-4. Pick the working language (French or English), then answer the discovery questions.
-5. The agent generates `PROJECT.md`, adapts `AGENTS.md`, and proposes a structure suited to the project.
+Clone the template into a new folder and start a clean history.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/Hash8395/ai-dev-workflow my-project
+cd my-project
+rm -rf .git && git init
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/Hash8395/ai-dev-workflow my-project
+cd my-project
+Remove-Item -Recurse -Force .git
+git init
+```
+
+Then open the project in OpenCode and run the initialization:
+
+```bash
+opencode
+```
+
+```text
+/init
+```
+
+The agent asks for the working language (French or English), a few discovery questions, and proposes a minimal structure. Once you approve, it generates `PROJECT.md`, a project `README.md`, and fills the project-context block in `AGENTS.md`.
 
 Initialization writes no application code. It produces the context that makes the following sessions focused.
+
+> On GitHub, you can also click **Use this template** to create the repository, then clone it.
 
 ## Structure
 
