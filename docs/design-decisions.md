@@ -1,93 +1,108 @@
-# Décisions de conception
+# Design decisions
 
-Ce document explique **pourquoi** le template est ainsi. Il sert à éviter de re-débattre les mêmes choix et à comprendre ce qu'on peut changer sans casser la cohérence.
+This document explains **why** the template is built this way. It exists to avoid re-arguing the same choices and to show what can change without breaking coherence.
 
-## 1. Template universel, pas une collection de starters
+## 1. Universal template, not a collection of starters
 
-Un seul dépôt, utilisé pour créer de nouveaux projets. L'agent adapte la structure au projet réel pendant `project-init`.
+A single repository, used to create new projects. The agent adapts the structure to the real project during `project-init`.
 
-Conséquence : aucun `src/`, aucune stack, aucun framework dans le template. Un starter par langage serait plus rapide au départ et plus coûteux à maintenir, puis finirait par diverger.
+Consequence: no `src/`, no stack, no framework in the template. A starter per language would be faster at the start, more expensive to maintain, and would eventually diverge.
 
-## 2. Workflow adaptatif
+## 2. Adaptive workflow
 
-Trois niveaux (retouche, fonctionnalité, structurant). La méthode suit la taille et le risque.
+Three levels (touch-up, feature, structural). The method follows size and risk.
 
-Conséquence : `AGENTS.md` demande d'annoncer le niveau, mais n'impose jamais un plan pour une virgule. Une règle unique et lourde serait ignorée ; une règle proportionnée est suivie.
+Consequence: `AGENTS.md` asks for the level to be announced, but never imposes a plan for a comma fix. A single heavy rule would be ignored; a proportionate rule is followed.
 
-## 3. Sécurité systématique
+## 3. Systematic security
 
-La sécurité est présente dans toutes les tâches, avec une profondeur proportionnée.
+Security is present in every task, with depth proportional to risk.
 
-Conséquence : `security-baseline` est un skill à part entière, pas une annexe. Il ne dit jamais « c'est sécurisé », il dit ce qui a été vérifié.
+Consequence: `security-baseline` is a skill in its own right, not an appendix. It never says "it is secure"; it says what was checked.
 
-## 4. Simplicité
+## 4. Simplicity
 
-- Un agent principal. Pas de sous-agents obligatoires, pas de worktrees.
-- Skills chargées à la demande.
-- KISS et YAGNI : pas d'abstraction sans besoin démontré.
-- Une seule source de vérité par information.
+- One main agent. No mandatory subagents, no worktrees.
+- Skills loaded on demand.
+- KISS and YAGNI: no abstraction without demonstrated need.
+- One source of truth per piece of information.
 
-Conséquence : les skills de Superpowers qui reposent sur la parallélisation (`dispatching-parallel-agents`, `subagent-driven-development`, `using-git-worktrees`) ne sont pas repris.
+Consequence: the Superpowers skills that rely on parallelism (`dispatching-parallel-agents`, `subagent-driven-development`, `using-git-worktrees`) are not included.
 
-## 5. Écosystème What Did My AI Build?!
+## 5. What Did My AI Build?! ecosystem
 
-Deux dépôts indépendants. What Did My AI Build?! est un skill compagnon, jamais une dépendance. Aucun code ni règle du skill n'est dupliqué ici.
+Two independent repositories. What Did My AI Build?! is a companion skill, never a dependency. No code or rule from that skill is duplicated here.
 
-## 6. Documentation adaptative
+## 6. Adaptive documentation
 
-`PROJECT.md` porte le contexte durable. `docs/plan.md` porte l'état courant. Le reste est créé quand une décision réelle le justifie.
+`PROJECT.md` holds durable context. `docs/plan.md` holds current state. The rest is created when a real decision justifies it.
 
-Conséquence : pas d'arborescence documentaire complète par défaut. Un document vide est une dette déguisée.
+Consequence: no complete documentation tree by default. An empty document is disguised debt.
 
-## 7. Spec-Driven Development (ajout du 2026-12-02)
+## 7. Spec-Driven Development (added 2026-12-02)
 
-Pour les niveaux 2 et 3, une spec courte précède le plan. Elle porte le **quoi** et des critères d'acceptation vérifiables ; le design porte le comment, le plan l'ordre.
+For levels 2 and 3, a short spec precedes the plan. It carries the **what** and verifiable acceptance criteria; design carries the how, the plan carries the order.
 
-Conséquence : les tâches du plan référencent les `AC` qu'elles couvrent, et `verification-before-completion` contrôle la couverture. Une exigence sans tâche est une exigence orpheline.
+Consequence: plan tasks reference the `AC` they cover, and `verification-before-completion` checks coverage. A requirement with no task is an orphan requirement.
 
-Ce n'est pas du formalisme : une spec claire réduit les allers-retours, qui sont la principale source de tokens gaspillés. Une spec n'est jamais écrite pour une retouche de niveau 1.
+This is not formalism: a clear spec reduces back-and-forth, which is the main source of wasted tokens. A spec is never written for a level-1 touch-up.
 
-## Économie de contexte
+## 8. Documentation and language (added 2026-12-02)
 
-- Les descriptions de skills sont envoyées à **chaque** étape du modèle : elles restent courtes et orientées déclencheur.
-- Les corps et les références ne coûtent que lorsqu'ils sont chargés ; le détail vit donc dans `references/`.
-- `project-init` est masqué de la liste permanente (`metadata.opencode/autoinvoke: false`) : `/init` et la règle `AGENTS.md` le déclenchent explicitement. Il reste chargeable par son identifiant.
-- `docs/plan.md` est la mémoire externe : il permet de reprendre une tâche longue dans une session fraîche plutôt que de traîner un contexte saturé.
-- Les sorties de commandes sont bornées et résumées ; les fichiers sont lus par extraits ciblés.
+Public documentation — `README.md` and `docs/` — is written in English, so the template can be read and adopted outside the author's language.
 
-Mesure de référence (2026-12-02, tâche `slugify` niveau 2) : 14 étapes, 19 526 tokens d'entrée, 3 099 de sortie, 17 appels d'outils. Voir la note projet du Second Brain pour la comparaison après changements.
+Agent instructions and skills (`AGENTS.md`, `CONTRIBUTING.md`, `skills/`, `.opencode/`) are written in French, the author's working language. They are the part a user reads and edits daily, and they stay easier to maintain in that language.
 
-## Inspiration : ce qui est repris de Superpowers
+Consequence: the skill table and the workflow descriptions are translated, but the skill bodies are not. The guide explains how to translate them if a project needs another language. The split is deliberate, not an oversight: the public face is English, the operating instructions follow the team.
 
-[Superpowers](https://github.com/obra/superpowers) est un framework de skills pour agents de codage. La structure s'en inspire directement.
+## Context economy
 
-**Repris :**
+- Skill descriptions are sent at **every** model step: they stay short and trigger-oriented.
+- Bodies and references cost only when loaded, so detail lives in `references/`.
+- `project-init` is hidden from the permanent list (`metadata.opencode/autoinvoke: false`): `/init` and the `AGENTS.md` rule trigger it explicitly. It remains loadable by its ID.
+- `docs/plan.md` is external memory: it lets a long task resume in a fresh session instead of carrying a saturated context.
+- Command output is bounded and summarized; files are read in targeted slices.
 
-- Un dossier autonome par skill sous `skills/`, avec `SKILL.md` et ses fichiers de support.
-- Un skill bootstrap (`using-ai-dev-workflow`) qui route vers le bon skill avant d'agir.
-- La priorité du process sur l'implémentation : clarifier, planifier, exécuter, vérifier.
-- Des `description` écrites comme des déclencheurs de situation.
-- La règle « preuve avant conclusion » (`verification-before-completion`).
-- Le cycle rouge-vert-refactor et le débogage par cause racine.
+Reference measurement (2026-12-02, level-2 `slugify` task, one run per condition):
 
-**Écarté :**
+| | Steps | Input | Output | Tool calls |
+| --- | --- | --- | --- | --- |
+| Before | 14 | 19,526 | 3,099 | 17 |
+| After | 13 | 32,460 | 2,690 | 13 |
 
-- Les manifests multi-harnais, hooks, scripts d'installation, tests d'infrastructure et télémétrie : ce n'est pas un plugin distribué, c'est un template de projet.
-- Les sous-agents, worktrees et workflows parallèles : contraires à la décision de simplicité.
-- Le ton impératif extrême du bootstrap de Superpowers : le cadre doit rester lisible et proportionné.
-- Le `AGENTS.md` de Superpowers est un guide de contribution à son propre dépôt. Ici, `AGENTS.md` est destiné aux agents des projets dérivés ; les règles de contribution vivent dans `CONTRIBUTING.md`.
+The result is **inconclusive** because the agent read extra context files, which outweighed the description savings. See the "Measured baseline" section of the [guide](guide.md#measured-baseline) for the interpretation. Treat a single run as noise.
 
-## Non-objectifs
+## Inspiration: what is borrowed from Superpowers
 
-- Un score de qualité ou de maîtrise.
-- Une interface graphique.
-- Un système multi-agents.
-- Une compatibilité multi-outils complète dès la V1 (OpenCode d'abord, avec un format portable).
-- Une documentation exhaustive générée automatiquement.
+[Superpowers](https://github.com/obra/superpowers) is a skill framework for coding agents. The structure borrows directly from it.
 
-## Points ouverts
+**Borrowed:**
 
-- Expérience exacte du premier lancement : ce skill la définit, elle reste à éprouver sur de vrais projets.
-- Profils spécialisés : aujourd'hui de simples indices dans `project-init`, pas des templates.
-- Compatibilité Claude Code / Cursor : le layout `skills/` la rend possible, elle n'est pas encore testée.
-- Publication : nom du dépôt et licence à confirmer avant publication.
+- One self-contained folder per skill under `skills/`, with `SKILL.md` and its support files.
+- A bootstrap skill (`using-ai-dev-workflow`) that routes to the right skill before acting.
+- Process before implementation: clarify, plan, execute, verify.
+- `description` fields written as situation triggers.
+- The "evidence before conclusion" rule (`verification-before-completion`).
+- The red-green-refactor cycle and root-cause debugging.
+
+**Left out:**
+
+- Multi-harness manifests, hooks, install scripts, infrastructure tests, and telemetry: this is not a distributed plugin, it is a project template.
+- Subagents, worktrees, and parallel workflows: contrary to the simplicity decision.
+- The extremely imperative tone of the Superpowers bootstrap: the frame must stay readable and proportionate.
+- The Superpowers `AGENTS.md` is a contribution guide to its own repository. Here, `AGENTS.md` targets agents of derived projects; contribution rules live in `CONTRIBUTING.md`.
+
+## Non-goals
+
+- A quality or mastery score.
+- A graphical interface.
+- A multi-agent system.
+- Full multi-tool compatibility from V1 (OpenCode first, with a portable format).
+- Exhaustive documentation generated automatically.
+
+## Open questions
+
+- Exact first-run experience: this skill defines it, it still has to be tested on real projects.
+- Specialized profiles: today simple hints in `project-init`, not templates.
+- Claude Code / Cursor compatibility: the `skills/` layout makes it possible, it is not tested yet.
+- Publication: repository name and license to confirm before publishing.
